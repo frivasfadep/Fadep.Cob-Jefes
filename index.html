@@ -168,7 +168,85 @@
   .gate-card .err.show { display: block; }
   .hidden { display: none !important; }
 
+  /* Vínculo Nº Pedido ↔ NP de Global */
+  td.col-pedido { min-width: 206px; }
+  .np-cell { display: flex; align-items: center; gap: 4px; }
+  .np-cell .field-input { min-width: 104px; flex: 1; }
+  .np-pick { width: 26px; height: 26px; flex: none; border: 1px solid var(--border); border-radius: 5px;
+    background: var(--surface-alt); color: var(--ink-soft); cursor: pointer; font-size: 12px; padding: 0; }
+  .np-pick:hover { border-color: var(--brand); }
+  .np-pick:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .npmark { flex: none; width: 20px; height: 20px; border-radius: 50%; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 11px; font-weight: 700; cursor: help; }
+  .npmark.ok { background: var(--ok-bg); color: var(--ok-text); }
+  .npmark.warn { background: var(--warn-bg); color: var(--warn-text); }
+  .globline { font-size: 12px; color: var(--ink-faint); margin: -4px 0 12px; }
+  .globline.bad { color: var(--warn-text); }
+
+  .picker { position: fixed; inset: 0; z-index: 60; background: rgba(10,16,24,.55); display: flex;
+    align-items: flex-start; justify-content: center; padding: 6vh 14px 14px; }
+  .picker-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+    width: 100%; max-width: 640px; max-height: 84vh; display: flex; flex-direction: column; overflow: hidden; }
+  .picker-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 6px; }
+  .picker-head h2 { margin: 0; font-size: 16px; }
+  .picker-x { border: none; background: none; color: var(--ink-soft); font-size: 18px; cursor: pointer; padding: 2px 6px; }
+  .picker-sub { padding: 0 16px 8px; font-size: 12.5px; color: var(--ink-soft); }
+  .picker-card input[type="search"] { margin: 0 16px 8px; padding: 9px 12px; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--surface-alt); color: var(--ink); font-size: 14px; }
+  .picker-card input[type="search"]:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .picker-list { overflow-y: auto; border-top: 1px solid var(--border-soft); }
+  .np-item { display: block; width: 100%; text-align: left; border: none; border-bottom: 1px solid var(--border-soft);
+    background: var(--surface); color: var(--ink); padding: 10px 16px; cursor: pointer; font-family: var(--font-sans); }
+  .np-item:hover, .np-item:focus-visible { background: var(--brand-soft); outline: none; }
+  .np-item .l1 { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .np-item .np-id { font-family: var(--font-mono); font-weight: 600; font-size: 13.5px; }
+  .np-item .np-un { font-size: 11px; color: var(--ink-soft); border: 1px solid var(--border); border-radius: 10px; padding: 1px 7px; }
+  .np-item .np-used { font-size: 11px; color: var(--warn-text); background: var(--warn-bg); border-radius: 10px; padding: 1px 7px; }
+  .np-item .l2 { font-size: 13.5px; margin-top: 2px; }
+  .np-item .l3 { font-size: 12px; color: var(--ink-faint); margin-top: 1px; }
+  .picker-empty { padding: 28px 16px; text-align: center; color: var(--ink-soft); font-size: 13.5px; }
+
+  /* Pestañas y bandeja "Por revisar" */
+  .tabs { display: flex; gap: 4px; margin: 18px 0 10px; border-bottom: 1px solid var(--border); }
+  .tab { border: none; background: none; color: var(--ink-soft); font: 600 14px var(--font-sans); padding: 9px 14px;
+    cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .tab:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+  .tab[aria-selected="true"] { color: var(--brand); border-bottom-color: var(--brand); }
+  .tab .cnt { font: 600 11.5px var(--font-mono); background: var(--warn-bg); color: var(--warn-text); border-radius: 10px; padding: 1px 7px; margin-left: 7px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; flex-wrap: wrap; }
+  .seg button { border: none; border-right: 1px solid var(--border); background: var(--surface); color: var(--ink-soft);
+    padding: 8px 12px; font: 500 13px var(--font-sans); cursor: pointer; }
+  .seg button:last-child { border-right: none; }
+  .seg button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
+  .seg button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+  .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--border); }
+  .btn-ghost:hover { border-color: var(--brand); }
+  .btn-ghost:disabled { opacity: .5; cursor: not-allowed; }
+  .rev-intro { font-size: 13px; color: var(--ink-soft); line-height: 1.55; margin: 4px 0 12px; max-width: 860px; }
+  .rev-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; min-height: 4px; }
+  .rev-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 10px; }
+  .rev-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .rev-top input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; align-self: center; }
+  .rev-top .np-id { font-family: var(--font-mono); font-weight: 600; font-size: 13.5px; }
+  .rev-top .np-un { font-size: 11px; color: var(--ink-soft); border: 1px solid var(--border); border-radius: 10px; padding: 1px 7px; }
+  .rev-cli { font-weight: 600; font-size: 15px; }
+  .rev-cod { font: 12px var(--font-mono); color: var(--ink-faint); }
+  .rev-meta { font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; }
+  .rev-pay { font-size: 13px; margin-top: 5px; }
+  .rev-hint { font-size: 11.5px; color: var(--accent); background: var(--brand-soft); border-radius: 10px; padding: 1px 8px; margin-left: 6px; }
+  .rev-pend { font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
+  .rev-link { border: none; background: none; color: var(--brand); font: 600 12.5px var(--font-sans); cursor: pointer; padding: 0 4px; text-decoration: underline; }
+  .rev-det { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--border-soft); }
+  .rev-det li { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; padding: 4px 0; border-bottom: 1px solid var(--border-soft); }
+  .rev-det .q { font-family: var(--font-mono); color: var(--ink-soft); white-space: nowrap; }
+  .rev-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .rev-actions select.cond-select { max-width: 200px; }
+  .rev-actions select.err { border-color: var(--bad-text); }
+  .rev-actions .rev-vend { width: 150px; padding: 8px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: 13px; }
+  .rev-err { font-size: 12px; color: var(--bad-text); }
+
   @media (max-width: 640px) {
+    .rev-actions .btn, .rev-actions select, .rev-actions .rev-vend { width: 100%; max-width: none; }
     header.top h1 { font-size: 17px; }
     .stats { grid-template-columns: 1fr; }
     .toolbar { flex-direction: column; align-items: stretch; }
@@ -209,6 +287,13 @@
   <div class="wrap">
     <div class="banner" id="dbBanner"></div>
 
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab" id="tabTablero" role="tab" aria-selected="true">Tablero</button>
+      <button type="button" class="tab" id="tabRevisar" role="tab" aria-selected="false">Por revisar<span class="cnt" id="tabCount" style="display:none"></span></button>
+    </div>
+    <div class="globline" id="globLine">Base Global: cargando…</div>
+
+    <div id="viewTablero">
     <section class="stats" aria-label="Contadores">
       <div class="stat s-fact"><div class="n" id="statFacturar">–</div><div class="l">Pendientes de facturar</div></div>
       <div class="stat s-cobr"><div class="n" id="statCobrar">–</div><div class="l">Pendientes de cobrar</div></div>
@@ -218,6 +303,7 @@
     <div class="toolbar">
       <input type="search" id="searchBox" placeholder="Buscar cliente, vendedor o Nº de pedido…" autocomplete="off">
       <label class="toggle-label"><input type="checkbox" id="hideDelivered"> Ocultar entregados</label>
+      <label class="toggle-label"><input type="checkbox" id="onlyWarn"> Solo con aviso de NP <span id="warnCount"></span></label>
       <button class="btn btn-primary" id="addBtn" type="button">+ Nuevo pedido</button>
     </div>
 
@@ -233,7 +319,7 @@
               <th class="col-cliente">Cliente</th>
               <th class="col-narrow">Nº Cliente</th>
               <th class="col-mid">Vendedor</th>
-              <th class="col-narrow">Nº Pedido</th>
+              <th class="col-pedido" title="Nº de NP de Global. Usá la lupa para elegirla de la lista.">Nº Pedido (NP)</th>
               <th>Condición de pago</th>
               <th title="Facturación anticipo">F.Ant</th>
               <th title="Pago anticipo">P.Ant</th>
@@ -254,6 +340,18 @@
       </div>
     </div>
 
+    <div class="picker hidden" id="picker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <div class="picker-card">
+        <div class="picker-head">
+          <h2 id="pickerTitle">Elegir NP de Global</h2>
+          <button type="button" class="picker-x" id="pickerClose" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="picker-sub" id="pickerSub"></div>
+        <input type="search" id="pickerSearch" placeholder="Cliente, Nº de cliente o Nº de NP…" autocomplete="off">
+        <div class="picker-list" id="pickerList"></div>
+      </div>
+    </div>
+
     <datalist id="vendedorList">
       <option value="Fadep"><option value="Carlos"><option value="Matías"><option value="Ignacio"><option value="Pablo">
     </datalist>
@@ -261,7 +359,25 @@
     <div class="legend">
       <div><b>Entrega</b> se calcula sola: verde = autorizado a entregar · amarillo = remitido, pendiente de cobro · rojo = falta un paso.</div>
       <div><b>Pasos:</b> ☐ pendiente · ☑ hecho · — no aplica a esta condición de pago · ? sin confirmar. Tocá el cuadrito para rotar el estado.</div>
+      <div><b>Nº Pedido:</b> elegilo con la lupa 🔎 desde las NP de Global (completa Nº de cliente, cliente y vendedor si están vacíos). Las NP nuevas se pasan desde la pestaña <b>Por revisar</b>. <span class="npmark ok" style="width:16px;height:16px;font-size:10px">✓</span> coincide con Global · <span class="npmark warn" style="width:16px;height:16px;font-size:10px">⚠</span> aviso: el número no figura en Global (mal cargado, o Global todavía no tiene la NP) o existe en las dos unidades. Es solo un aviso: se puede guardar igual.</div>
       <div>Los pedidos no se borran nunca — si cargaste uno de más, dejalo en "—" en todos los pasos.</div>
+    </div>
+
+    </div><!-- /viewTablero -->
+
+    <div id="viewRevisar" class="hidden">
+      <div class="rev-intro">NP <b>autorizadas</b> en Global desde el <b id="revDesde"></b> que todavía no están en el tablero. Revisá los datos, elegí la condición de pago y pasala al tablero, o marcala como <b>No aplica</b> (no se borra: queda registrada y se puede restaurar). Los datos de cliente, vendedor, fechas y renglones vienen de Global.</div>
+      <div class="banner" id="revWarn" style="display:none"></div>
+      <div class="toolbar">
+        <input type="search" id="revSearch" placeholder="Buscar cliente, Nº de cliente, Nº de NP o forma de pago…" autocomplete="off">
+        <div class="seg" role="group" aria-label="Vista">
+          <button type="button" id="segPend" aria-pressed="true">Con pendientes de entrega</button>
+          <button type="button" id="segEntr" aria-pressed="false">Ya sin pendientes</button>
+          <button type="button" id="segDesc" aria-pressed="false">No aplica</button>
+        </div>
+      </div>
+      <div class="rev-bulk" id="revBulk"></div>
+      <div id="revList"></div>
     </div>
 
     <footer class="foot">Cobranzas FADEP · Admin</footer>
@@ -283,7 +399,8 @@
   var STEP_STATES = ["☐","☑","—","?"];
   var COND_OPTIONS = ["100% Anticipo","50% Ant. / 50% CE","100% Contra Entrega"];
 
-  var state = { pedidos: [], search: "", hideDelivered: false, who: null, justAdded: null, renderPending: false, loaded: false };
+  var state = { pedidos: [], search: "", hideDelivered: false, onlyWarn: false, who: null, justAdded: null, renderPending: false, loaded: false,
+    view: "tablero", desc: {}, descSupported: null, revMode: "pend", revSearch: "", revSel: {}, revCond: {}, revVend: {}, revOpen: {}, revErr: {} };
   var pendingWrites = new Map();
 
   function $(id){ return document.getElementById(id); }
@@ -350,6 +467,446 @@
     var h = Math.floor(m/60);
     if (h < 24) return h + "h";
     return Math.floor(h/24) + "d";
+  }
+
+  // ---------- Base Global (cabecera de NP + renglones pendientes) ----------
+  // Solo lectura y pública. Sirve para (1) la bandeja "Por revisar", (2) elegir el Nº de pedido
+  // con la lupa y (3) verificar los Nº cargados. NO interviene en el cálculo de Entrega.
+  var GLOBAL_BASE = "https://script.google.com/macros/s/AKfycbwWPRKaD0X9yPrS45KjEnfxHRxR40V0TBQirZf4REwbk5beC_I7kKwcC-fJWONjJqM9Rg/exec";
+  var GLOBAL_DIAS = 730;            // ventana de la cabecera (por Fec. Emisión)
+  var GLOBAL_POLL_MS = 300000;      // Global se procesa ~3 veces por día; 5 min alcanza
+  var BANDEJA_DESDE = "2026-09-21"; // entran a la bandeja las NP autorizadas desde que se creó el tablero
+  // Código de vendedor de Global → nombre (tabla de Global, 13-12-2026). Los activos usan el nombre corto del tablero.
+  // El 1 (Fadepsa) lo cargan Micaela (administrativa de ventas) y a veces Pablo: no se puede saber quién fue.
+  var VENDEDORES = {
+    "1": "Fadep", "2": "Miguel", "3": "Picachu", "4": "Externo", "5": "Santiago Salmoiraghi",
+    "6": "Martín Azar", "7": "Christian", "8": "Patricia Portillo", "9": "Christian Externo", "10": "Federico Alippo",
+    "11": "Paola Leone", "12": "Diego Caruso", "13": "Maximiliano Mosqueira", "14": "Pablo", "15": "Carla Galluzzi",
+    "16": "Carlos", "17": "Cynthia Nieva", "18": "Micaela", "19": "Tienda Fadep", "20": "Marisol",
+    "21": "Ignacio", "22": "Matías"
+  };
+  var glob = { ok: false, actualizado: "", cabList: [], byKey: {}, byNum: {} };
+  var globInFlight = false;
+
+  function digits_(v){ return String(v == null ? "" : v).replace(/\D/g, "").replace(/^0+/, ""); }
+  function field_(r, names){
+    for (var i = 0; i < names.length; i++) { if (r[names[i]] !== undefined && r[names[i]] !== null) return r[names[i]]; }
+    return "";
+  }
+  function parseSujeto_(s){
+    var m = String(s == null ? "" : s).match(/^\s*(\d+)\s*-\s*(.*)$/);
+    return m ? { cod: m[1], nombre: m[2].trim() } : { cod: "", nombre: String(s == null ? "" : s).trim() };
+  }
+  function shortDate_(v){
+    var s = String(v == null ? "" : v);
+    return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(8,10) + "/" + s.slice(5,7) + "/" + s.slice(0,4) : s;
+  }
+  function dm_(v){
+    var s = String(v == null ? "" : v);
+    return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(8,10) + "/" + s.slice(5,7) : (s || "—");
+  }
+  function unidad_(suc){ return suc === "2" ? "Unidad 1" : suc === "99" ? "Unidad 2" : (suc ? "Suc. " + suc : ""); }
+  function vendName_(code){ return VENDEDORES[code] || ""; }
+
+  // Sugerencia de condición desde la Forma de Pago de Global. Es solo una sugerencia: Fabri decide.
+  // Reglas editables acá. "NO_APLICA" = cliente en cuenta corriente (normalmente no requiere autorizar despacho).
+  function sugerirCondicion(fp){
+    var s = String(fp || "");
+    if (/cta\.?\s*cte/i.test(s)) return "NO_APLICA";
+    if (/100%\s*adelantado/i.test(s)) return "100% Anticipo";
+    if (/50%\s*adelantado\s*y\s*50%\s*contraentrega/i.test(s)) return "50% Ant. / 50% CE";
+    if (/^\s*\d+\s*-\s*contraentrega/i.test(s)) return "100% Contra Entrega";
+    return "";
+  }
+
+  // Une la cabecera (todas las NP) con los renglones pendientes (np) por clave Suc.-Número.
+  function buildGlobal_(cabRows, npRows){
+    var list = [], byKey = {}, byNum = {};
+    cabRows.forEach(function(r){
+      if (!r || typeof r !== "object") return;
+      var suc = digits_(field_(r, ["Suc.", "Suc"]));
+      var num = digits_(field_(r, ["Número", "Numero"]));
+      if (!num) return;
+      var key = suc + "-" + num;
+      if (byKey[key]) return;
+      var cl = parseSujeto_(field_(r, ["Cliente", "Sujeto"]));
+      var g = {
+        key: key, suc: suc, num: num, cod: cl.cod, cliente: cl.nombre,
+        emision: String(field_(r, ["Fec. Emisión"]) || ""),
+        aut: String(field_(r, ["Aut."]) || "").trim(),
+        fecAut: String(field_(r, ["Fecha Aut."]) || ""),
+        formaPago: String(field_(r, ["Forma Pago"]) || ""),
+        vendedor: String(field_(r, ["Vendedor"]) || "").trim(),
+        ref: String(field_(r, ["Referencia Externa"]) || ""),
+        renglones: [], pendUnits: 0
+      };
+      byKey[key] = g; list.push(g);
+      (byNum[num] = byNum[num] || []).push(g);
+    });
+    npRows.forEach(function(r){
+      if (!r || typeof r !== "object") return;
+      var key = digits_(field_(r, ["Suc.", "Suc"])) + "-" + digits_(field_(r, ["Número", "Numero"]));
+      var g = byKey[key];
+      if (!g) return;
+      var pen = Number(field_(r, ["Cant. Pen."])) || 0;
+      g.renglones.push({
+        detalle: String(field_(r, ["Detalle"]) || ""), ped: Number(field_(r, ["Cant. Ped."])) || 0,
+        pen: pen, fecEnt: String(field_(r, ["Fec. Ent."]) || "")
+      });
+      g.pendUnits += pen;
+    });
+    list.sort(function(a,b){ return Number(b.num) - Number(a.num); });
+    return { list: list, byKey: byKey, byNum: byNum };
+  }
+
+  // Estado del vínculo de UN pedido de Cobranzas con Global.
+  //  empty: sin Nº · unknown: Global no cargó · ok: coincide · ambig: existe en ambas unidades
+  //  miss: no figura · done: no figura pero ya está entregado (NP vieja)
+  function npStatus(p){
+    var n = digits_(p.numPedido);
+    if (!n) return { st: "empty" };
+    if (!glob.ok) return { st: "unknown" };
+    var cands = glob.byNum[n] || [];
+    var s = digits_(p.sucPedido);
+    if (s) {
+      var hit = cands.filter(function(c){ return c.suc === s; })[0];
+      if (hit) return { st: "ok", np: hit };
+    } else {
+      if (cands.length === 1) return { st: "ok", np: cands[0] };
+      if (cands.length > 1) return { st: "ambig", cands: cands };
+    }
+    return { st: p.yaEntregado === "☑" ? "done" : "miss" };
+  }
+  function hasAviso(p){ var s = npStatus(p).st; return s === "miss" || s === "ambig"; }
+  function npMarkHtml(p){
+    var r = npStatus(p);
+    if (r.st === "ok") {
+      return '<span class="npmark ok" title="Coincide con la NP ' + escapeHtml(r.np.suc + "-" + r.np.num) + ' de Global (' + escapeHtml(r.np.cod + " - " + r.np.cliente) + ')">✓</span>';
+    }
+    if (r.st === "ambig") {
+      return '<span class="npmark warn" title="Ese número existe en las dos unidades (' + escapeHtml(r.cands.map(function(c){ return unidad_(c.suc); }).join(" y ")) + '). Elegí la NP con la lupa para fijar cuál es.">⚠</span>';
+    }
+    if (r.st === "miss") {
+      return '<span class="npmark warn" title="Ese número no figura en la Base Global (últimos ' + GLOBAL_DIAS + ' días). Puede estar mal cargado, o Global todavía no lo tiene (se procesa 3 veces por día).">⚠</span>';
+    }
+    return "";
+  }
+
+  function getJson_(url){ return fetch(url, { method: "GET" }).then(function(r){ return r.json(); }); }
+  function fetchGlobal(){
+    if (globInFlight) return;
+    globInFlight = true;
+    Promise.all([
+      getJson_(GLOBAL_BASE + "?tabla=cabecera&dias=" + GLOBAL_DIAS),
+      getJson_(GLOBAL_BASE + "?tabla=np")
+    ]).then(function(res){
+      var cab = res[0], np = res[1];
+      if (!cab || !Array.isArray(cab.datos) || !np || !Array.isArray(np.datos)) throw new Error("Formato inesperado de Base Global");
+      var b = buildGlobal_(cab.datos, np.datos);
+      glob = { ok: true, actualizado: cab.actualizado || np.actualizado || "", cabList: b.list, byKey: b.byKey, byNum: b.byNum };
+      paintGlobLine();
+      if (state.loaded) { if (isEditingText()) state.renderPending = true; else render(); }
+      if (!$("picker").classList.contains("hidden")) paintPicker();
+    }).catch(function(err){
+      console.warn("Base Global no disponible:", err);
+      paintGlobLine();
+    }).finally(function(){ globInFlight = false; });
+  }
+  function paintGlobLine(){
+    var el = $("globLine");
+    if (glob.ok) {
+      var pend = glob.cabList.filter(function(g){ return g.renglones.length > 0; }).length;
+      el.className = "globline";
+      el.textContent = "Base Global: " + glob.cabList.length + " NP (últimos " + GLOBAL_DIAS + " días), " + pend + " con renglones pendientes" +
+        (glob.actualizado ? " · actualizada " + glob.actualizado : "") + " · se procesa a las 9, 11 y 13 h.";
+    } else {
+      el.className = "globline bad";
+      el.textContent = "Base Global no disponible por ahora: no se puede verificar ni elegir NP, y la bandeja \"Por revisar\" queda vacía (se puede seguir cargando el número a mano).";
+    }
+  }
+
+  // ---------- selector de NP (lupa en Nº Pedido) ----------
+  var pickerFor = null, pickerReturnFocus = null;
+  function norm_(s){ return String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function openPicker(id, trigger){
+    var p = state.pedidos.find(function(x){ return x.id === id; });
+    if (!p) return;
+    pickerFor = id; pickerReturnFocus = trigger || null;
+    $("pickerSearch").value = (p.numCliente || p.cliente || "").trim();
+    $("picker").classList.remove("hidden");
+    paintPicker();
+    $("pickerSearch").focus();
+    $("pickerSearch").select();
+  }
+  function closePicker(){
+    $("picker").classList.add("hidden");
+    pickerFor = null;
+    if (pickerReturnFocus && document.body.contains(pickerReturnFocus)) pickerReturnFocus.focus();
+  }
+  function paintPicker(){
+    var list = $("pickerList");
+    if (!glob.ok) {
+      $("pickerSub").textContent = "";
+      list.innerHTML = '<div class="picker-empty">La Base Global no está disponible ahora. Cerrá esta ventana y cargá el número a mano; queda con aviso hasta que Global responda.</div>';
+      return;
+    }
+    $("pickerSub").textContent = "Todas las NP de Global de los últimos " + GLOBAL_DIAS + " días (" + glob.cabList.length + "). Buscá por cliente, Nº de cliente o Nº de NP.";
+    var tokens = norm_($("pickerSearch").value).split(/\s+/).filter(Boolean);
+    var matches = glob.cabList.filter(function(g){
+      var hay = norm_(g.suc + "-" + g.num + " " + g.num + " " + g.cod + " " + g.cliente);
+      return tokens.every(function(t){ return hay.indexOf(t) !== -1; });
+    });
+    if (!matches.length) {
+      list.innerHTML = '<div class="picker-empty">Sin resultados' + (tokens.length ? ' para «' + escapeHtml($("pickerSearch").value.trim()) + '»' : '') +
+        '. Probá con menos palabras, o borrá el filtro. Si la NP es muy nueva, puede que Global todavía no la tenga: cargá el número a mano.</div>';
+      return;
+    }
+    var LIMIT = 60;
+    list.innerHTML = matches.slice(0, LIMIT).map(function(g){
+      var usedBy = state.pedidos.filter(function(x){
+        if (x.id === pickerFor || digits_(x.numPedido) !== g.num) return false;
+        var xs = digits_(x.sucPedido);
+        return !xs || xs === g.suc;
+      })[0];
+      return '<button type="button" class="np-item" data-key="' + escapeHtml(g.key) + '">' +
+        '<div class="l1"><span class="np-id">NP ' + escapeHtml(g.key) + '</span>' +
+        (unidad_(g.suc) ? '<span class="np-un">' + escapeHtml(unidad_(g.suc)) + '</span>' : '') +
+        (g.aut !== "Si" ? '<span class="np-used">sin autorizar</span>' : '') +
+        (usedBy ? '<span class="np-used">ya cargada: ' + escapeHtml(usedBy.cliente || "sin cliente") + '</span>' : '') + '</div>' +
+        '<div class="l2">' + escapeHtml((g.cod ? g.cod + " - " : "") + g.cliente) + '</div>' +
+        '<div class="l3">Emitida ' + escapeHtml(dm_(g.emision)) + ' · ' +
+          (g.renglones.length ? g.renglones.length + (g.renglones.length === 1 ? " renglón pendiente" : " renglones pendientes") : "sin pendientes") + '</div>' +
+      '</button>';
+    }).join("") + (matches.length > LIMIT ? '<div class="picker-empty">Mostrando ' + LIMIT + ' de ' + matches.length + '. Afiná la búsqueda.</div>' : "");
+  }
+  function applyNp(g){
+    var local = state.pedidos.find(function(p){ return p.id === pickerFor; });
+    if (!local) { closePicker(); return; }
+    var patch = { numPedido: g.num, sucPedido: g.suc };
+    // Solo completa lo que está vacío: no pisa lo que Fabricio ya escribió.
+    if (!String(local.numCliente || "").trim() && g.cod) patch.numCliente = g.cod;
+    if (!String(local.cliente || "").trim() && g.cliente) patch.cliente = g.cliente;
+    if (!String(local.vendedor || "").trim() && g.vendedor) patch.vendedor = vendName_(g.vendedor) || ("Vend. " + g.vendedor);
+    Object.keys(patch).forEach(function(k){ local[k] = patch[k]; });
+    local.updatedAt = Date.now();
+    var id = local.id;
+    closePicker();
+    render();
+    queueWrite(id, patch);
+  }
+
+  // ---------- bandeja "Por revisar" ----------
+  // NP autorizadas en Global (desde BANDEJA_DESDE) que todavía no están en el tablero ni descartadas.
+  // Es una vista calculada: no se guarda nada hasta que Fabri las pasa al tablero o las descarta.
+  var descChain = Promise.resolve();
+  var pendingDesc = {};
+
+  function linkedIndex_(){
+    var idx = {};
+    state.pedidos.forEach(function(p){
+      var n = digits_(p.numPedido);
+      if (n) (idx[n] = idx[n] || []).push(digits_(p.sucPedido));
+    });
+    return idx;
+  }
+  function isLinked_(g, idx){
+    var arr = idx[g.num];
+    if (!arr) return false;
+    return arr.some(function(s){ return s === "" || s === g.suc; });
+  }
+  function revClassify_(){
+    var res = { pend: [], entr: [], desc: [] };
+    if (!glob.ok) return res;
+    var idx = linkedIndex_();
+    glob.cabList.forEach(function(g){
+      if (g.aut !== "Si" || !g.fecAut || g.fecAut < BANDEJA_DESDE) return;
+      if (isLinked_(g, idx)) return;
+      var d = state.desc[g.key];
+      if (d && d.estado === "descartada") res.desc.push(g);
+      else if (g.renglones.length > 0) res.pend.push(g);
+      else res.entr.push(g);
+    });
+    var byAut = function(a, b){ return a.fecAut < b.fecAut ? 1 : a.fecAut > b.fecAut ? -1 : Number(b.num) - Number(a.num); };
+    res.pend.sort(byAut); res.entr.sort(byAut); res.desc.sort(byAut);
+    return res;
+  }
+  function revCondFor_(g){
+    if (state.revCond[g.key] !== undefined) return state.revCond[g.key];
+    var sug = sugerirCondicion(g.formaPago);
+    return COND_OPTIONS.indexOf(sug) !== -1 ? sug : "";
+  }
+
+  function revCardHtml_(g, mode){
+    var k = escapeHtml(g.key);
+    var sug = sugerirCondicion(g.formaPago);
+    var cond = revCondFor_(g);
+    var vend = state.revVend[g.key] !== undefined ? state.revVend[g.key] : vendName_(g.vendedor);
+    var h = '<div class="rev-card" data-key="' + k + '">';
+    h += '<div class="rev-top">';
+    if (mode !== "desc") h += '<input type="checkbox" class="rev-sel" data-key="' + k + '"' + (state.revSel[g.key] ? " checked" : "") + ' aria-label="Seleccionar NP ' + k + '">';
+    h += '<span class="np-id">NP ' + k + '</span>';
+    if (unidad_(g.suc)) h += '<span class="np-un">' + escapeHtml(unidad_(g.suc)) + '</span>';
+    h += '<span class="rev-cli">' + escapeHtml(g.cliente) + '</span>';
+    if (g.cod) h += '<span class="rev-cod">Nº ' + escapeHtml(g.cod) + '</span>';
+    h += '</div>';
+    h += '<div class="rev-meta">Emisión ' + escapeHtml(dm_(g.emision)) + ' · Autorizada ' + escapeHtml(dm_(g.fecAut)) +
+         ' · Vendedor ' + escapeHtml(vendName_(g.vendedor) || ("cód. " + (g.vendedor || "—"))) + (g.ref ? ' · Ref. ' + escapeHtml(g.ref) : '') + '</div>';
+    h += '<div class="rev-pay"><b>Forma de pago:</b> ' + escapeHtml(g.formaPago || "—");
+    if (sug === "NO_APLICA") h += ' <span class="rev-hint">sugerencia: No aplica (cuenta corriente)</span>';
+    else if (sug) h += ' <span class="rev-hint">sugerida: ' + escapeHtml(sug) + '</span>';
+    h += '</div>';
+    if (g.renglones.length) {
+      var units = g.pendUnits.toLocaleString("es-AR");
+      var fe = g.renglones.map(function(r){ return r.fecEnt; }).filter(Boolean).sort()[0] || "";
+      h += '<div class="rev-pend">' + g.renglones.length + (g.renglones.length === 1 ? " renglón pendiente" : " renglones pendientes") + ' · ' + units + ' unidades' +
+           (fe ? ' · entrega desde ' + escapeHtml(dm_(fe)) : '') +
+           ' <button type="button" class="rev-link" data-act="detalle" data-key="' + k + '">' + (state.revOpen[g.key] ? "Ocultar detalle" : "Ver detalle") + '</button></div>';
+      if (state.revOpen[g.key]) {
+        h += '<ul class="rev-det">' + g.renglones.map(function(r){
+          return '<li><span>' + escapeHtml(r.detalle) + '</span><span class="q">' + r.pen.toLocaleString("es-AR") + (r.pen !== r.ped ? ' de ' + r.ped.toLocaleString("es-AR") : '') + '</span></li>';
+        }).join("") + '</ul>';
+      }
+    } else {
+      h += '<div class="rev-pend">Sin renglones pendientes de entrega en Global.</div>';
+    }
+    if (mode === "desc") {
+      var d = state.desc[g.key] || {};
+      h += '<div class="rev-actions"><span class="rev-hint">No aplica' + (d.por ? ' · ' + escapeHtml(d.por) : '') + (d.fecha ? ' · ' + escapeHtml(relTime(d.fecha)) : '') + (d.motivo ? ' · ' + escapeHtml(d.motivo) : '') + '</span>' +
+           '<button type="button" class="btn btn-ghost" data-act="restaurar" data-key="' + k + '"' + (state.descSupported ? "" : " disabled") + '>Restaurar a la bandeja</button></div>';
+    } else {
+      var err = state.revErr[g.key];
+      h += '<div class="rev-actions">' +
+        '<select class="cond-select rev-cond' + (err ? ' err' : '') + '" data-key="' + k + '" aria-label="Condición de pago">' +
+          '<option value=""' + (cond ? '' : ' selected') + '>Elegir condición…</option>' +
+          COND_OPTIONS.map(function(o){ return '<option value="' + o + '"' + (cond === o ? ' selected' : '') + '>' + o + '</option>'; }).join("") +
+        '</select>' +
+        '<input type="text" class="rev-vend" data-key="' + k + '" value="' + escapeHtml(vend) + '" placeholder="Vendedor (cód. ' + escapeHtml(g.vendedor || "—") + ')" list="vendedorList" aria-label="Vendedor">' +
+        '<button type="button" class="btn btn-primary" data-act="pasar" data-key="' + k + '">Pasar al tablero</button>' +
+        '<button type="button" class="btn btn-ghost" data-act="descartar" data-key="' + k + '"' + (state.descSupported ? "" : " disabled") + '>No aplica</button>' +
+        (err ? '<span class="rev-err">Elegí la condición de pago.</span>' : '') +
+      '</div>';
+    }
+    return h + '</div>';
+  }
+
+  var lastRevHtml = "";
+  function renderRevisar(){
+    var cls = revClassify_();
+    var cnt = $("tabCount");
+    cnt.textContent = cls.pend.length ? String(cls.pend.length) : "";
+    cnt.style.display = cls.pend.length ? "" : "none";
+    if (state.view !== "revisar") return;
+
+    $("revDesde").textContent = shortDate_(BANDEJA_DESDE);
+    var mode = state.revMode;
+    var items = cls[mode];
+    $("segPend").textContent = "Con pendientes de entrega (" + cls.pend.length + ")";
+    $("segEntr").textContent = "Ya sin pendientes (" + cls.entr.length + ")";
+    $("segDesc").textContent = "No aplica (" + cls.desc.length + ")";
+    ["segPend:pend", "segEntr:entr", "segDesc:desc"].forEach(function(x){
+      var p = x.split(":");
+      $(p[0]).setAttribute("aria-pressed", p[1] === mode ? "true" : "false");
+    });
+
+    var q = norm_(state.revSearch).split(/\s+/).filter(Boolean);
+    if (q.length) {
+      items = items.filter(function(g){
+        var hay = norm_(g.key + " " + g.num + " " + g.cod + " " + g.cliente + " " + g.formaPago + " " + g.ref);
+        return q.every(function(t){ return hay.indexOf(t) !== -1; });
+      });
+    }
+
+    var warn = "";
+    if (!glob.ok) warn = "La Base Global no está disponible ahora, por eso la bandeja está vacía.";
+    else if (state.descSupported === false) warn = "El Apps Script todavía no está actualizado: se puede pasar NP al tablero, pero \"No aplica\" no se puede guardar hasta publicar la versión nueva.";
+    $("revWarn").textContent = warn;
+    $("revWarn").style.display = warn ? "" : "none";
+
+    var selKeys = items.filter(function(g){ return state.revSel[g.key]; }).map(function(g){ return g.key; });
+    var sugNo = items.filter(function(g){ return sugerirCondicion(g.formaPago) === "NO_APLICA"; });
+    var bulk = "";
+    if (mode !== "desc" && items.length) {
+      bulk = '<label class="toggle-label"><input type="checkbox" id="revAll"' + (selKeys.length && selKeys.length === items.length ? " checked" : "") + '> Seleccionar todas</label>';
+      if (sugNo.length) bulk += '<button type="button" class="btn btn-ghost" data-act="sel-cta">Seleccionar las de cuenta corriente (' + sugNo.length + ')</button>';
+      if (selKeys.length) bulk += '<button type="button" class="btn btn-primary" data-act="bulk-no"' + (state.descSupported ? "" : " disabled") + '>No aplica a las ' + selKeys.length + ' seleccionadas</button>';
+    }
+    var bulkEl = $("revBulk");
+    if (bulkEl.getAttribute("data-sig") !== bulk) { bulkEl.innerHTML = bulk; bulkEl.setAttribute("data-sig", bulk); }
+
+    var html;
+    if (!items.length) {
+      html = '<div class="empty-state"><div class="big">' + (q.length ? "Sin resultados" : mode === "pend" ? "No hay NP por revisar" : mode === "entr" ? "No hay NP en esta vista" : "No hay NP descartadas") + '</div>' +
+             (mode === "pend" && !q.length && glob.ok ? '<div>Todas las NP autorizadas con pendientes ya están en el tablero o marcadas como "No aplica".</div>' : '') + '</div>';
+    } else {
+      var LIMIT = 80;
+      html = items.slice(0, LIMIT).map(function(g){ return revCardHtml_(g, mode); }).join("") +
+        (items.length > LIMIT ? '<div class="picker-empty">Mostrando ' + LIMIT + ' de ' + items.length + '. Usá el buscador.</div>' : "");
+    }
+    var listEl = $("revList");
+    if (html !== lastRevHtml) { listEl.innerHTML = html; lastRevHtml = html; } // no pisa selects/inputs si nada cambió
+  }
+
+  function pasarAlTablero(key){
+    var g = glob.byKey[key];
+    if (!g) return;
+    var cond = revCondFor_(g);
+    if (!cond) { state.revErr[key] = true; renderRevisar(); return; }
+    if (isLinked_(g, linkedIndex_())) { render(); return; } // ya pasada desde otra PC
+    var typed = state.revVend[key] !== undefined ? String(state.revVend[key]).trim() : "";
+    var vend = typed || vendName_(g.vendedor) || (g.vendedor ? "Vend. " + g.vendedor : "");
+    var appl = applicableSteps(cond);
+    var now = Date.now(), id = newId_();
+    var nuevo = {
+      id: id, numCliente: g.cod, cliente: g.cliente, vendedor: vend, numPedido: g.num, sucPedido: g.suc,
+      condicion: cond, remitoConfirmado: "☐", yaEntregado: "☐",
+      createdAt: now, updatedAt: now, updatedBy: state.who || ""
+    };
+    ["factAnticipo","pagoAnticipo","solicitudFactFinal","facturaFinal","pagoFinal"].forEach(function(f){ nuevo[f] = appl[f] ? "☐" : "—"; });
+    state.pedidos.push(nuevo);
+    delete state.revSel[key]; delete state.revCond[key]; delete state.revVend[key]; delete state.revErr[key];
+    render();
+    var patch = {};
+    Object.keys(nuevo).forEach(function(f){ if (f !== "id" && f !== "createdAt" && f !== "updatedAt" && f !== "updatedBy") patch[f] = nuevo[f]; });
+    queueWrite(id, patch);
+  }
+
+  function sendDescarte_(action, keys, motivo){
+    if (!keys.length) return;
+    var estado = action === "descartar" ? "descartada" : "restaurada";
+    var prev = {};
+    keys.forEach(function(k){
+      pendingDesc[k] = (pendingDesc[k] || 0) + 1;
+      prev[k] = state.desc[k];
+      state.desc[k] = { key: k, estado: estado, motivo: motivo || "", por: state.who || "", fecha: Date.now() };
+      delete state.revSel[k];
+    });
+    render();
+    function rollback(){ keys.forEach(function(k){ if (prev[k]) state.desc[k] = prev[k]; else delete state.desc[k]; }); render(); }
+    descChain = descChain.then(function(){
+      return apiPost({ action: action, keys: keys, motivo: motivo || "", by: state.who || "" });
+    }).then(function(res){
+      if (!res || !res.ok) {
+        rollback();
+        if (res && res.error === "unauthorized") { showBanner("La clave de administración no es válida. Volvé a entrar."); localStorage.removeItem("cobranzas_token"); }
+        else if (res && res.error === "unknown_action") { state.descSupported = false; showBanner("El Apps Script todavía no está actualizado: no se pudo guardar. Publicá la versión nueva."); }
+        else showBanner("No se pudo guardar el cambio. Reintentá en un momento.");
+      }
+    }).catch(function(err){
+      console.error(err); rollback(); showBanner("No se pudo guardar el cambio (sin conexión). Reintentá.");
+    }).finally(function(){
+      keys.forEach(function(k){ pendingDesc[k] = (pendingDesc[k] || 1) - 1; if (!pendingDesc[k]) delete pendingDesc[k]; });
+      setTimeout(fetchPedidos, 500);
+    });
+  }
+
+  function setView(v){
+    state.view = v;
+    $("viewTablero").classList.toggle("hidden", v !== "tablero");
+    $("viewRevisar").classList.toggle("hidden", v !== "revisar");
+    $("tabTablero").setAttribute("aria-selected", v === "tablero" ? "true" : "false");
+    $("tabRevisar").setAttribute("aria-selected", v === "revisar" ? "true" : "false");
+    lastRevHtml = "";
+    render();
   }
 
   // ---------- gate (quién sos + clave) ----------
@@ -425,7 +982,7 @@
 
   function isEditingText(){
     var el = document.activeElement;
-    return !!(el && (el.classList.contains("cliente-input") || el.classList.contains("field-input")));
+    return !!(el && (el.classList.contains("cliente-input") || el.classList.contains("field-input") || el.classList.contains("rev-vend")));
   }
 
   function revealAfterLoad(){
@@ -480,6 +1037,18 @@
 
       merged.sort(function(a,b){ return (Number(a.createdAt)||0) - (Number(b.createdAt)||0); });
       state.pedidos = merged;
+
+      // Descartes ("No aplica"): el servidor manda el último estado por NP. Si el Apps Script
+      // todavía es la versión vieja no trae el campo y los descartes no se pueden guardar.
+      if (Array.isArray(data.descartadas)) {
+        state.descSupported = true;
+        var incD = {};
+        data.descartadas.forEach(function(d){ incD[d.key] = d; });
+        Object.keys(state.desc).forEach(function(k){ if (!pendingDesc[k] && !incD[k]) delete state.desc[k]; });
+        Object.keys(incD).forEach(function(k){ if (!pendingDesc[k]) state.desc[k] = incD[k]; });
+      } else {
+        state.descSupported = false;
+      }
       if (isEditingText()) { state.renderPending = true; return; }
       render();
     }).catch(function(err){
@@ -545,7 +1114,9 @@
     return '<button type="button" class="step-btn" data-state="'+v+'" data-id="'+p.id+'" data-field="'+field+'" title="'+label+': '+v+'">'+v+'</button>';
   }
 
-  function render(){
+  function render(){ renderBoard(); renderRevisar(); }
+
+  function renderBoard(){
     state.renderPending = false;
     if (!state.loaded) {
       state.loaded = true;
@@ -555,18 +1126,21 @@
     var tbody = $("tbody");
     var q = state.search.trim().toLowerCase();
 
-    var facturar=0, cobrar=0, autorizar=0;
+    var facturar=0, cobrar=0, autorizar=0, avisos=0;
     state.pedidos.forEach(function(p){
       if (pendienteFacturar(p)) facturar++;
       if (pendienteCobrar(p)) cobrar++;
       if (autorizadoParaEntregar(p)) autorizar++;
+      if (hasAviso(p)) avisos++;
     });
     $("statFacturar").textContent = facturar;
     $("statCobrar").textContent = cobrar;
     $("statAutorizar").textContent = autorizar;
+    $("warnCount").textContent = glob.ok ? "(" + avisos + ")" : "";
 
     var visible = state.pedidos.filter(function(p){
       if (state.hideDelivered && p.yaEntregado === "☑") return false;
+      if (state.onlyWarn && !hasAviso(p)) return false;
       if (!q) return true;
       var hay = (p.cliente||"")+" "+(p.vendedor||"")+" "+(p.numPedido||"")+" "+(p.numCliente||"");
       return hay.toLowerCase().indexOf(q) !== -1;
@@ -589,7 +1163,9 @@
           '<td class="col-cliente"><input class="cliente-input" data-id="'+p.id+'" data-role="cliente" value="'+escapeHtml(p.cliente)+'" placeholder="Nombre del cliente"></td>' +
           '<td class="col-narrow"><input class="field-input" data-id="'+p.id+'" data-role="numCliente" value="'+escapeHtml(p.numCliente)+'" placeholder="—" inputmode="numeric"></td>' +
           '<td class="col-mid"><input class="field-input" data-id="'+p.id+'" data-role="vendedor" value="'+escapeHtml(p.vendedor)+'" placeholder="—" list="vendedorList"></td>' +
-          '<td class="col-narrow"><input class="field-input" data-id="'+p.id+'" data-role="numPedido" value="'+escapeHtml(p.numPedido)+'" placeholder="—" inputmode="numeric"></td>' +
+          '<td class="col-pedido"><div class="np-cell"><input class="field-input" data-id="'+p.id+'" data-role="numPedido" value="'+escapeHtml(p.numPedido)+'" placeholder="—" inputmode="numeric">' +
+            npMarkHtml(p) +
+            '<button type="button" class="np-pick" data-id="'+p.id+'" title="Elegir NP de Global" aria-label="Elegir NP de Global">🔎</button></div></td>' +
           '<td>'+condSel+'</td>' +
           '<td>'+stepButtonHtml(p,"factAnticipo","Fact. anticipo")+'</td>' +
           '<td>'+stepButtonHtml(p,"pagoAnticipo","Pago anticipo")+'</td>' +
@@ -611,7 +1187,48 @@
   }
 
   // ---------- eventos ----------
+  // ----- bandeja "Por revisar" -----
   document.addEventListener("click", function(e){
+    var b = e.target.closest("#viewRevisar [data-act]");
+    if (!b) return;
+    var act = b.getAttribute("data-act"), key = b.getAttribute("data-key");
+    if (act === "pasar") pasarAlTablero(key);
+    else if (act === "descartar") sendDescarte_("descartar", [key], "");
+    else if (act === "restaurar") sendDescarte_("restaurar", [key], "");
+    else if (act === "detalle") { state.revOpen[key] = !state.revOpen[key]; renderRevisar(); }
+    else if (act === "sel-cta") {
+      var c = revClassify_()[state.revMode];
+      c.forEach(function(g){ if (sugerirCondicion(g.formaPago) === "NO_APLICA") state.revSel[g.key] = true; });
+      renderRevisar();
+    }
+    else if (act === "bulk-no") {
+      var keys = Object.keys(state.revSel).filter(function(k){ return state.revSel[k]; });
+      sendDescarte_("descartar", keys, "");
+    }
+  });
+  document.addEventListener("change", function(e){
+    var t = e.target;
+    if (t.matches && t.matches(".rev-sel")) { state.revSel[t.getAttribute("data-key")] = t.checked; renderRevisar(); }
+    else if (t.matches && t.matches(".rev-cond")) { var k = t.getAttribute("data-key"); state.revCond[k] = t.value; delete state.revErr[k]; renderRevisar(); }
+    else if (t.id === "revAll") {
+      revClassify_()[state.revMode].forEach(function(g){ state.revSel[g.key] = t.checked; });
+      renderRevisar();
+    }
+  });
+  document.addEventListener("input", function(e){
+    var t = e.target;
+    if (t.matches && t.matches(".rev-vend")) state.revVend[t.getAttribute("data-key")] = t.value;
+  });
+  $("tabTablero").addEventListener("click", function(){ setView("tablero"); });
+  $("tabRevisar").addEventListener("click", function(){ setView("revisar"); });
+  [["segPend","pend"],["segEntr","entr"],["segDesc","desc"]].forEach(function(x){
+    $(x[0]).addEventListener("click", function(){ state.revMode = x[1]; lastRevHtml = ""; renderRevisar(); });
+  });
+  $("revSearch").addEventListener("input", function(e){ state.revSearch = e.target.value; renderRevisar(); });
+
+  document.addEventListener("click", function(e){
+    var pickBtn = e.target.closest(".np-pick");
+    if (pickBtn) { openPicker(pickBtn.getAttribute("data-id"), pickBtn); return; }
     var stepBtn = e.target.closest(".step-btn");
     if (stepBtn) {
       var id = stepBtn.getAttribute("data-id");
@@ -662,6 +1279,7 @@
 
   document.addEventListener("blur", function(e){
     var t = e.target;
+    if (t.classList && t.classList.contains("rev-vend")) { if (state.renderPending) render(); return; }
     if (t.matches && (t.matches('.cliente-input') || t.matches('.field-input'))) {
       var id = t.getAttribute("data-id");
       var role = t.getAttribute("data-role");
@@ -675,6 +1293,12 @@
       local[role] = val;
       local.updatedAt = Date.now();
       var patch = {}; patch[role] = val;
+      if (role === "numPedido") {
+        // Número tipeado a mano: la sucursal solo se fija si en Global existe una única NP con ese número.
+        var cands = glob.ok ? (glob.byNum[digits_(val)] || []) : [];
+        var suc = cands.length === 1 ? cands[0].suc : "";
+        local.sucPedido = suc; patch.sucPedido = suc;
+      }
       queueWrite(id, patch);
       if (state.renderPending) render();
     }
@@ -683,6 +1307,22 @@
   $("addBtn").addEventListener("click", addPedido);
   $("searchBox").addEventListener("input", function(e){ state.search = e.target.value; render(); });
   $("hideDelivered").addEventListener("change", function(e){ state.hideDelivered = e.target.checked; render(); });
+  $("onlyWarn").addEventListener("change", function(e){ state.onlyWarn = e.target.checked; render(); });
+
+  $("pickerSearch").addEventListener("input", paintPicker);
+  $("pickerClose").addEventListener("click", closePicker);
+  $("picker").addEventListener("click", function(e){ if (e.target === $("picker")) closePicker(); });
+  $("pickerList").addEventListener("click", function(e){
+    var it = e.target.closest(".np-item");
+    if (!it) return;
+    var key = it.getAttribute("data-key");
+    var g = glob.list.filter(function(x){ return x.key === key; })[0];
+    if (g) applyNp(g);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !$("picker").classList.contains("hidden")) closePicker();
+  });
+
   document.getElementById("switchUser").addEventListener("click", function(){
     $("app").classList.add("hidden");
     $("gate").classList.remove("hidden");
@@ -693,11 +1333,14 @@
     if (document.visibilityState === "visible" && !$("app").classList.contains("hidden")) fetchPedidos();
   });
 
-  var pollTimer = null;
+  var pollTimer = null, globTimer = null;
   function boot(){
     fetchPedidos();
+    fetchGlobal(); // en paralelo: la tabla no espera a Global; las marcas aparecen cuando llega
     if (pollTimer) clearInterval(pollTimer);
     pollTimer = setInterval(fetchPedidos, POLL_MS);
+    if (globTimer) clearInterval(globTimer);
+    globTimer = setInterval(fetchGlobal, GLOBAL_POLL_MS);
   }
 
   initGate();
