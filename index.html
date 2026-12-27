@@ -367,7 +367,7 @@
 
     <div id="viewRevisar" class="hidden">
       <div class="rev-intro">NP <b>autorizadas</b> en Global desde el <b id="revDesde"></b> que todavía no están en el tablero. Revisá los datos, elegí la condición de pago y pasala al tablero, o marcala como <b>No aplica</b> (no se borra: queda registrada y se puede restaurar). Los datos de cliente, vendedor, fechas y renglones vienen de Global.</div>
-      <div class="banner" id="revWarn" style="display:none"></div>
+      <div class="banner" id="revWarn"></div>
       <div class="toolbar">
         <input type="search" id="revSearch" placeholder="Buscar cliente, Nº de cliente, Nº de NP o forma de pago…" autocomplete="off">
         <div class="seg" role="group" aria-label="Vista">
@@ -820,7 +820,7 @@
     if (!glob.ok) warn = "La Base Global no está disponible ahora, por eso la bandeja está vacía.";
     else if (state.descSupported === false) warn = "El Apps Script todavía no está actualizado: se puede pasar NP al tablero, pero \"No aplica\" no se puede guardar hasta publicar la versión nueva.";
     $("revWarn").textContent = warn;
-    $("revWarn").style.display = warn ? "" : "none";
+    $("revWarn").classList.toggle("show", !!warn);
 
     var selKeys = items.filter(function(g){ return state.revSel[g.key]; }).map(function(g){ return g.key; });
     var sugNo = items.filter(function(g){ return sugerirCondicion(g.formaPago) === "NO_APLICA"; });
